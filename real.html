@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Luxury Living | Dar es Salaam Premier Real Estate</title>
+  <!-- Tailwind CSS + Fonts + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FEFCF8;
+    }
+    h1, h2, h3, .serif-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    /* custom gold accent */
+    .gold-text {
+      color: #C6A43F;
+    }
+    .gold-border {
+      border-color: #C6A43F;
+    }
+    .gold-bg {
+      background-color: #C6A43F;
+    }
+    .gold-hover:hover {
+      background-color: #B3922E;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-gold {
+      border: 1px solid #C6A43F;
+      color: #C6A43F;
+      transition: all 0.3s;
+    }
+    .btn-outline-gold:hover {
+      background-color: #C6A43F;
+      color: white;
+    }
+    /* sticky navbar transition */
+    .navbar-sticky {
+      transition: all 0.3s ease;
+    }
+    /* scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* apartment card hover effect */
+    .apt-card {
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .apt-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+    }
+    /* amenity card animation */
+    .amenity-card {
+      transition: transform 0.3s ease, box-shadow 0.3s;
+    }
+    .amenity-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+    /* gallery grid */
+    .gallery-img {
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .gallery-img:hover {
+      filter: brightness(0.92);
+      transform: scale(0.98);
+    }
+    /* lightbox modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(4px);
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: 85%;
+      max-height: 85%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+    }
+    .close-lightbox {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .close-lightbox:hover { color: #C6A43F; }
+    .nav-lightbox {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 45px;
+      color: white;
+      background: rgba(0,0,0,0.5);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-lightbox:hover { background: #C6A43F; color: white; }
+    .prev-lightbox { left: 25px; }
+    .next-lightbox { right: 25px; }
+    /* testimonial carousel */
+    .testimonial-slide {
+      transition: opacity 0.4s ease;
+    }
+    /* mobile menu */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 70px);
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 2rem;
+        gap: 2rem;
+        transition: left 0.3s ease-in-out;
+        z-index: 40;
+        box-shadow: 5px 0 30px rgba(0,0,0,0.1);
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      body.menu-open {
+        overflow: hidden;
+      }
+    }
+    .nav-link-item {
+      transition: color 0.2s;
+    }
+    .nav-link-item:hover {
+      color: #C6A43F;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Sticky Navbar -->
+  <nav id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm navbar-sticky">
+    <div class="container mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+      <div class="text-2xl md:text-3xl font-bold tracking-tight">
+        <span class="serif-heading gold-text">LUXURY</span>
+        <span class="text-gray-800">LIVING</span>
+      </div>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8 text-gray-700 font-medium">
+        <a href="#home" class="nav-link-item">Home</a>
+        <a href="#about" class="nav-link-item">About</a>
+        <a href="#apartments" class="nav-link-item">Apartments</a>
+        <a href="#amenities" class="nav-link-item">Amenities</a>
+        <a href="#contact" class="nav-link-item">Contact</a>
+      </div>
+      
+      <!-- Mobile Hamburger -->
+      <div class="md:hidden cursor-pointer text-2xl" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+    <!-- Mobile Menu Links -->
+    <div class="nav-links md:hidden flex flex-col items-start px-8 py-6 space-y-6 bg-white border-t border-gray-100" id="mobileMenu">
+      <a href="#home" class="text-gray-800 text-lg font-medium nav-link-item">Home</a>
+      <a href="#about" class="text-gray-800 text-lg font-medium nav-link-item">About</a>
+      <a href="#apartments" class="text-gray-800 text-lg font-medium nav-link-item">Apartments</a>
+      <a href="#amenities" class="text-gray-800 text-lg font-medium nav-link-item">Amenities</a>
+      <a href="#contact" class="text-gray-800 text-lg font-medium nav-link-item">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-[90vh] flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=80'); background-size: cover; background-position: center;">
+      <div class="container mx-auto px-6 text-center text-white reveal">
+        <h1 class="text-4xl md:text-7xl font-bold mb-5 leading-tight">Luxury Living in <span class="gold-text">Dar es Salaam</span></h1>
+        <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 text-gray-100">Experience unparalleled elegance, ocean views, and world-class amenities in the heart of Oyster Bay.</p>
+        <div class="flex flex-wrap gap-5 justify-center">
+          <button class="bg-[#C6A43F] hover:bg-[#B3922E] text-white px-8 py-3 rounded-full font-semibold transition shadow-lg" id="bookViewingBtn">Book Viewing</button>
+          <button class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 text-white px-8 py-3 rounded-full font-semibold transition" id="contactUsHeroBtn">Contact Us</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section with stats -->
+    <section id="about" class="py-20 px-5 md:px-10 bg-white reveal">
+      <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1">
+          <h2 class="text-3xl md:text-4xl font-bold mb-5 serif-heading">Where Elegance Meets <span class="gold-text">The Indian Ocean</span></h2>
+          <p class="text-gray-600 leading-relaxed mb-6">Luxury Living is a new landmark residential project redefining upscale coastal living. Thoughtfully designed residences with panoramic views, premium finishes, and a serene environment. Just minutes from leading schools, marinas, and fine dining.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-8">
+            <div><span class="block text-3xl font-bold gold-text">42</span><span class="text-gray-500">Apartments</span></div>
+            <div><span class="block text-3xl font-bold gold-text">Oyster Bay</span><span class="text-gray-500">Location</span></div>
+            <div><span class="block text-3xl font-bold gold-text">$250k</span><span class="text-gray-500">Starting Price</span></div>
+          </div>
+        </div>
+        <div class="order-1 md:order-2 rounded-2xl overflow-hidden shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Luxury living room" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+        </div>
+      </div>
+    </section>
+
+    <!-- Apartments Section (6 cards) -->
+    <section id="apartments" class="py-20 bg-gray-50 px-5 md:px-10">
+      <div class="container mx-auto">
+        <div class="text-center mb-14 reveal">
+          <h2 class="text-3xl md:text-5xl font-bold serif-heading">Exclusive <span class="gold-text">Residences</span></h2>
+          <p class="text-gray-500 max-w-2xl mx-auto mt-3">Discover your sanctuary — each apartment curated for modern luxury.</p>
+        </div>
+        <div id="apartmentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- dynamic js will inject 6 cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-20 px-5 md:px-10 bg-white reveal">
+      <div class="container mx-auto text-center">
+        <h2 class="text-3xl md:text-5xl font-bold serif-heading mb-5">World-Class <span class="gold-text">Amenities</span></h2>
+        <p class="text-gray-500 max-w-xl mx-auto mb-14">Designed to elevate your lifestyle, every detail crafted for comfort.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+          <div class="amenity-card bg-gray-50 p-5 rounded-2xl text-center shadow-sm hover:shadow-md"><i class="fas fa-swimmer text-4xl gold-text mb-3"></i><p class="font-medium">Swimming Pool</p></div>
+          <div class="amenity-card bg-gray-50 p-5 rounded-2xl text-center shadow-sm hover:shadow-md"><i class="fas fa-parking text-4xl gold-text mb-3"></i><p class="font-medium">Parking</p></div>
+          <div class="amenity-card bg-gray-50 p-5 rounded-2xl text-center shadow-sm hover:shadow-md"><i class="fas fa-dumbbell text-4xl gold-text mb-3"></i><p class="font-medium">Gym</p></div>
+          <div class="amenity-card bg-gray-50 p-5 rounded-2xl text-center shadow-sm hover:shadow-md"><i class="fas fa-shield-alt text-4xl gold-text mb-3"></i><p class="font-medium">24/7 Security</p></div>
+          <div class="amenity-card bg-gray-50 p-5 rounded-2xl text-center shadow-sm hover:shadow-md"><i class="fas fa-arrow-up text-4xl gold-text mb-3"></i><p class="font-medium">Elevator</p></div>
+          <div class="amenity-card bg-gray-50 p-5 rounded-2xl text-center shadow-sm hover:shadow-md"><i class="fas fa-charging-station text-4xl gold-text mb-3"></i><p class="font-medium">Backup Generator</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section with Lightbox -->
+    <section id="gallery" class="py-20 px-5 md:px-10 bg-gray-50 reveal">
+      <div class="container mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-5xl font-bold serif-heading">Visual <span class="gold-text">Inspiration</span></h2>
+          <p class="text-gray-500">Take a glimpse into refined coastal elegance.</p>
+        </div>
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[260px]">
+          <!-- dynamic gallery images -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section id="testimonials" class="py-20 px-5 md:px-10 bg-white reveal">
+      <div class="container mx-auto max-w-4xl">
+        <h2 class="text-3xl md:text-5xl font-bold serif-heading text-center mb-5">What <span class="gold-text">Residents Say</span></h2>
+        <div class="relative mt-10">
+          <div id="testimonialContainer" class="overflow-hidden">
+            <div id="testimonialTrack" class="flex transition-transform duration-500 ease-out">
+              <!-- testimonials injected via JS -->
+            </div>
+          </div>
+          <button id="prevTesti" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full w-10 h-10 flex items-center justify-center hover:bg-gold-500"><i class="fas fa-chevron-left gold-text"></i></button>
+          <button id="nextTesti" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow-md p-2 rounded-full w-10 h-10 flex items-center justify-center"><i class="fas fa-chevron-right gold-text"></i></button>
+          <div class="flex justify-center gap-2 mt-6" id="testiDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Form + Map + Details -->
+    <section id="contact" class="py-20 px-5 md:px-10 bg-gray-50 reveal">
+      <div class="container mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-5xl font-bold serif-heading">Let’s <span class="gold-text">Connect</span></h2>
+          <p class="text-gray-500">Schedule a private tour or ask any question.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <!-- Contact Form -->
+          <div class="bg-white p-8 rounded-2xl shadow-md">
+            <h3 class="text-2xl font-semibold mb-5">Send Inquiry</h3>
+            <form id="contactForm">
+              <input type="text" id="name" placeholder="Full Name" class="w-full border border-gray-200 rounded-lg p-3 mb-4 focus:outline-none focus:border-gold-300" required>
+              <input type="email" id="email" placeholder="Email Address" class="w-full border border-gray-200 rounded-lg p-3 mb-4 focus:outline-none" required>
+              <input type="tel" id="phone" placeholder="Phone Number" class="w-full border border-gray-200 rounded-lg p-3 mb-4 focus:outline-none">
+              <textarea id="message" rows="3" placeholder="Your message..." class="w-full border border-gray-200 rounded-lg p-3 mb-4"></textarea>
+              <button type="submit" class="w-full gold-bg text-white font-semibold py-3 rounded-lg transition gold-hover">Send Message</button>
+              <p id="formStatus" class="text-sm mt-3 text-green-600 hidden"></p>
+            </form>
+          </div>
+          <!-- Contact Details -->
+          <div class="bg-white p-8 rounded-2xl shadow-md">
+            <h3 class="text-2xl font-semibold mb-5">Visit Us</h3>
+            <div class="space-y-4 text-gray-600">
+              <p><i class="fas fa-map-marker-alt gold-text w-6"></i> Oyster Bay, Haile Selassie Road, Dar es Salaam</p>
+              <p><i class="fas fa-phone-alt gold-text w-6"></i> +255 22 266 1234</p>
+              <p><i class="fas fa-envelope gold-text w-6"></i> concierge@luxuryliving.co.tz</p>
+              <p><i class="fas fa-clock gold-text w-6"></i> Mon - Sat: 9am - 6pm</p>
+            </div>
+            <div class="mt-6 flex space-x-5 text-2xl text-gray-500">
+              <a href="#" class="hover:gold-text"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="hover:gold-text"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="hover:gold-text"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <!-- Google Maps Embed -->
+          <div class="bg-white p-1 rounded-2xl shadow-md overflow-hidden h-72 md:h-auto">
+            <iframe class="w-full h-full rounded-xl" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.5891715124366!2d39.285668!3d-6.762328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4e41a8d2a38b%3A0x88a2b8b4c8d6f5a1!2sOyster%20Bay%2C%20Dar%20es%20Salaam!5e0!3m2!1sen!2stz!4v1680000000000!5m2!1sen!2stz" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10 px-5">
+      <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="text-xl font-bold"><span class="gold-text">LUXURY</span> LIVING</div>
+        <div class="flex space-x-6 text-sm">
+          <a href="#home" class="hover:gold-text">Home</a>
+          <a href="#about" class="hover:gold-text">About</a>
+          <a href="#apartments" class="hover:gold-text">Apartments</a>
+          <a href="#amenities" class="hover:gold-text">Amenities</a>
+          <a href="#contact" class="hover:gold-text">Contact</a>
+        </div>
+        <div class="text-gray-400 text-sm">© 2026 Luxury Living. All rights reserved.</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <span class="close-lightbox">&times;</span>
+    <div class="prev-lightbox nav-lightbox"><i class="fas fa-chevron-left"></i></div>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Gallery preview">
+    <div class="next-lightbox nav-lightbox"><i class="fas fa-chevron-right"></i></div>
+  </div>
+
+  <script>
+    // ----------------------------- DATA ---------------------------------
+    const apartments = [
+      { name: "Ocean Pearl Penthouse", price: "$720,000", beds: 4, baths: 3, size: "2,450 sq ft", img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" },
+      { name: "Skyline Residence", price: "$450,000", beds: 3, baths: 2, size: "1,820 sq ft", img: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=600&q=80" },
+      { name: "Azure Bay Suite", price: "$580,000", beds: 3, baths: 3, size: "2,100 sq ft", img: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80" },
+      { name: "Harbor View Loft", price: "$390,000", beds: 2, baths: 2, size: "1,450 sq ft", img: "https://images.unsplash.com/photo-1575517111478-7f6afd0973db?w=600&q=80" },
+      { name: "Sunset Terrace", price: "$620,000", beds: 3, baths: 2, size: "1,950 sq ft", img: "https://images.unsplash.com/photo-1560185007-5f0bb1866cab?w=600&q=80" },
+      { name: "The Presidential", price: "$890,000", beds: 5, baths: 4, size: "3,200 sq ft", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" }
+    ];
+
+    const galleryImages = [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=800&q=80",
+      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80",
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80",
+      "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80"
+    ];
+
+    const testimonials = [
+      { name: "Jessica Mwangi", review: "The attention to detail is unmatched. Every amenity feels curated, and the ocean views leave me breathless daily.", img: "https://randomuser.me/api/portraits/women/68.jpg" },
+      { name: "Daniel Kavishe", review: "From concierge to interiors, Luxury Living exceeds expectations. Best investment decision we've made.", img: "https://randomuser.me/api/portraits/men/32.jpg" },
+      { name: "Sarah Haji", review: "Security, community, and elegance. This is the new gold standard for Dar es Salaam luxury.", img: "https://randomuser.me/api/portraits/women/44.jpg" }
+    ];
+
+    // Render apartments
+    const aptGrid = document.getElementById('apartmentsGrid');
+    if (aptGrid) {
+      apartments.forEach(apt => {
+        const card = document.createElement('div');
+        card.className = "apt-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all";
+        card.innerHTML = `
+          <img src="${apt.img}" alt="${apt.name}" class="w-full h-56 object-cover">
+          <div class="p-5">
+            <h3 class="text-xl font-bold">${apt.name}</h3>
+            <div class="flex justify-between items-center mt-2">
+              <span class="gold-text font-bold text-lg">${apt.price}</span>
+              <span class="text-gray-500 text-sm">${apt.size}</span>
+            </div>
+            <div class="flex gap-4 mt-3 text-gray-600 text-sm">
+              <span><i class="fas fa-bed"></i> ${apt.beds} Beds</span>
+              <span><i class="fas fa-bath"></i> ${apt.baths} Baths</span>
+            </div>
+            <button class="mt-4 w-full border border-[#C6A43F] text-[#C6A43F] py-2 rounded-full hover:bg-[#C6A43F] hover:text-white transition">View Details</button>
+          </div>
+        `;
+        aptGrid.appendChild(card);
+      });
+    }
+
+    // Render gallery
+    const galleryGrid = document.getElementById('galleryGrid');
+    let currentLightboxImages = [];
+    if (galleryGrid) {
+      galleryImages.forEach((img, idx) => {
+        const div = document.createElement('div');
+        div.className = "overflow-hidden rounded-xl shadow-md h-full";
+        div.innerHTML = `<img src="${img}" class="gallery-img w-full h-full object-cover" data-index="${idx}" loading="lazy">`;
+        galleryGrid.appendChild(div);
+      });
+      currentLightboxImages = galleryImages;
+    }
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    let currentIdx = 0;
+    function openLightbox(index) {
+      if (!currentLightboxImages.length) return;
+      currentIdx = index;
+      lightboxImg.src = currentLightboxImages[currentIdx];
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
+    function nextImg() { currentIdx = (currentIdx + 1) % currentLightboxImages.length; lightboxImg.src = currentLightboxImages[currentIdx]; }
+    function prevImg() { currentIdx = (currentIdx - 1 + currentLightboxImages.length) % currentLightboxImages.length; lightboxImg.src = currentLightboxImages[currentIdx]; }
+
+    document.querySelectorAll('.gallery-img').forEach(img => {
+      img.addEventListener('click', (e) => {
+        const idx = parseInt(e.target.getAttribute('data-index'));
+        openLightbox(idx);
+      });
+    });
+    document.querySelector('.close-lightbox')?.addEventListener('click', closeLightbox);
+    document.querySelector('.prev-lightbox')?.addEventListener('click', prevImg);
+    document.querySelector('.next-lightbox')?.addEventListener('click', nextImg);
+    lightbox?.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+
+    // Testimonial Carousel
+    let testiIndex = 0;
+    const track = document.getElementById('testimonialTrack');
+    const dotsContainer = document.getElementById('testiDots');
+    function renderTestimonials() {
+      if (!track) return;
+      track.innerHTML = '';
+      testimonials.forEach((t, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'w-full flex-shrink-0 px-6';
+        slide.innerHTML = `
+          <div class="bg-gray-50 p-8 rounded-2xl text-center shadow-md max-w-lg mx-auto">
+            <img src="${t.img}" alt="${t.name}" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-[#C6A43F]">
+            <p class="text-gray-600 italic mt-4">“${t.review}”</p>
+            <h4 class="font-bold text-lg mt-4">${t.name}</h4>
+          </div>
+        `;
+        track.appendChild(slide);
+      });
+      updateCarousel();
+      // dots
+      dotsContainer.innerHTML = '';
+      testimonials.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `w-2.5 h-2.5 rounded-full transition-all mx-1 ${idx === testiIndex ? 'bg-[#C6A43F] w-5' : 'bg-gray-300'}`;
+        dot.addEventListener('click', () => { testiIndex = idx; updateCarousel(); });
+        dotsContainer.appendChild(dot);
+      });
+    }
+    function updateCarousel() {
+      if (track) track.style.transform = `translateX(-${testiIndex * 100}%)`;
+      document.querySelectorAll('#testiDots button').forEach((dot, i) => {
+        dot.className = `w-2.5 h-2.5 rounded-full transition-all mx-1 ${i === testiIndex ? 'bg-[#C6A43F] w-5' : 'bg-gray-300'}`;
+      });
+    }
+    document.getElementById('prevTesti')?.addEventListener('click', () => { testiIndex = (testiIndex - 1 + testimonials.length) % testimonials.length; updateCarousel(); });
+    document.getElementById('nextTesti')?.addEventListener('click', () => { testiIndex = (testiIndex + 1) % testimonials.length; updateCarousel(); });
+    renderTestimonials();
+
+    // Scroll Reveal (Intersection Observer)
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(el => observer.observe(el));
+
+    // Mobile Menu + Sticky helper + smooth scroll anchors
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      document.body.classList.toggle('menu-open');
+    });
+    document.querySelectorAll('.nav-link-item, .nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        document.body.classList.remove('menu-open');
+      });
+    });
+    // smooth offset for sticky
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if(targetId === "#") return;
+        const targetElem = document.querySelector(targetId);
+        if(targetElem) {
+          e.preventDefault();
+          const offset = 80;
+          const pos = targetElem.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: pos, behavior: 'smooth' });
+        }
+      });
+    });
+    // CTA buttons scroll to contact
+    document.getElementById('bookViewingBtn')?.addEventListener('click', () => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('contactUsHeroBtn')?.addEventListener('click', () => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    // Contact Form validation & alert
+    const contactForm = document.getElementById('contactForm');
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email) alert("Please fill name and email");
+      else alert(`Thank you ${name}! Our team will reach out shortly.`);
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
